@@ -151,6 +151,29 @@
   .search__clear:hover { color: var(--navy); }
   .search__clear:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
   .search.has-value .search__clear { display: grid; }
+  .browse { position: relative; display: inline-block; margin: 0 0 clamp(20px, 3vw, 28px); }
+  .browse__btn {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 22px;
+    border: 1px solid rgba(17, 20, 24, 0.18); border-radius: 999px; background: #fff; color: var(--ink);
+    font: inherit; font-size: 0.95rem; cursor: pointer; transition: border-color 0.2s ease;
+  }
+  .browse__btn:hover, .browse__btn[aria-expanded="true"] { border-color: var(--navy); }
+  .browse__btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .browse__btn svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+  .browse__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .browse__menu {
+    position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; min-width: 100%; width: max-content; margin: 0; padding: 6px;
+    list-style: none; background: #fff; border: 1px solid rgba(17, 20, 24, 0.12); border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(17, 20, 24, 0.14);
+  }
+  .browse__menu[hidden] { display: none; }
+  .browse__menu button {
+    display: block; width: 100%; padding: 12px 16px; border: 0; border-radius: 8px; background: none;
+    color: var(--ink); font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer;
+  }
+  .browse__menu button:hover { background: #f4f5f7; }
+  .browse__menu button[aria-pressed="true"] { color: var(--navy); font-weight: 500; background: #eef2f9; }
+  .browse__menu button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
   .search__status { margin: -16px 0 20px; font-size: 0.9rem; color: var(--muted); }
   .search__status:empty { display: none; }
   .empty {
@@ -673,6 +696,18 @@
         </form>
       </div>
 
+      <div class="browse" id="browse">
+        <button class="browse__btn" id="browse-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="browse-menu">
+          <span id="browse-label">Browse Collections</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="browse__menu" id="browse-menu" hidden>
+          <li><button type="button" data-gender="all" data-label="Browse Collections" aria-pressed="true">All watches</button></li>
+          <li><button type="button" data-gender="men" data-label="Men's Watches" aria-pressed="false">Men's Watches</button></li>
+          <li><button type="button" data-gender="women" data-label="Women's Watches" aria-pressed="false">Women's Watches</button></li>
+        </ul>
+      </div>
+
       <p class="search__status" id="search-status" role="status" aria-live="polite"></p>
       <ul class="grid" id="product-grid"></ul>
       <nav class="pager" id="pager" aria-label="More products"></nav>
@@ -843,7 +878,7 @@
        Every watch needs its own unique slug. The first image is used on the card.
        Prices below are the ORIGINAL prices; the sale discount is applied automatically. */
     var PRODUCTS = [
-      { slug: "tissot", name: "Tissot PRX", price: 30500, available: true, images: ["images/Tissot PRX-1.jpeg", "images/Tissot PRX-2.jpeg"],
+      { slug: "tissot", name: "Tissot PRX", price: 24000, available: true, images: ["images/Tissot PRX-1.jpeg", "images/Tissot PRX-2.jpeg"],
         short: "",
         long: "A 1970s-inspired retro sports watch with a tonneau-shaped case, a gold-toned bezel, and a blue waffle dial with a date window at 3 o'clock.",
         specs: [["Movement", "Automatic"], ["Strap", "Two-tone Stainless Steel"]] },
@@ -855,7 +890,7 @@
         short: "",
         long: "A bold racing-inspired chronograph with a black case, a tachymeter bezel, and a blue, light blue and orange dial with three silver sub-dials and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Leather"]] },
-      { slug: "patek", name: "Patek Philippe", price: 30000, available: true, images: ["images/Patek-1.jpeg", "images/Patek-2.jpg"],
+      { slug: "patek", name: "Patek Philippe", price: 34500, available: true, images: ["images/Patek-1.jpeg", "images/Patek-2.jpg"],
         short: "",
         long: "A refined dress chronograph with a silver case, a white skeletonized dial with Roman numerals, a moon phase sub-dial, and a date window at 6 o'clock.",
         specs: [["Movement", "Automatic"], ["Strap", "Leather"]] },
@@ -909,7 +944,7 @@
         short: "",
         long: "A bold square watch with a black case, an open skeleton-style dial with rose gold and white accents, chronograph sub-dials and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Black Leather with Contrast Stitching"]] },
-      { slug: "quartz", name: "Poedagar Day-Date Watch", price: 30500, available: true, images: ["images/Podegar Quartz.jpeg"],
+      { slug: "quartz", name: "Poedagar Day-Date Watch", price: 25000, available: true, images: ["images/Podegar Quartz.jpeg", "images/Podegar Quartz-2.jpg"],
         short: "",
         long: "A classic round watch with a silver-toned case, a black dial with slim silver indexes, and a day and date window at 3 o'clock.",
         specs: [["Movement", "Quartz"], ["Strap", "Black leather"]] },
@@ -917,7 +952,55 @@
         short: "",
         long: "A refined dress watch with a gold-toned case, a white sunburst dial with gold indexes and hands, and an open-heart window at 9 o'clock showing the balance wheel.",
         specs: [["Movement", "Automatic"], ["Strap", "Gold-tone Stainless Steel Bracelet"]] },
-      { slug: "casio", name: "Casio Gold Roman Dial", price: 30500, available: true, images: ["images/Casio-1.jpeg", "images/Casio-2.jpeg"],
+      { slug: "casio", name: "Casio Gold Roman Dial", price: 20500, available: true, images: ["images/Casio-1.jpeg", "images/Casio-2.jpeg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "patek-philippe1", name: "Patek Philippe", price: 185000, available: true, images: ["images/Patek Philippe-1.jpg", "images/Patek Philippe-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "patek-geneve", name: "Patek Philippe Geneve", price: 27500, available: true, images: ["images/PPG-1.jpg", "images/PPG-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "patek-geneve2", name: "Patek Philippe Geneve", price: 32000, available: true, images: ["images/PPG2-1.jpg", "images/PPG2-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "patek-chain", name: "Patek Philippe Geneve", price: 34000, available: true, images: ["images/PCHAIN-1.jpg", "images/PCHAIN-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wpodegar", name: "Podegar", price: 25000, available: true, images: ["images/WPODEGAR-1.jpg", "images/WPODEGAR-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wlongines", name: "Longines", price: 20000, available: true, images: ["images/wlongines.jpg", "images/wlongines-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wgucci", name: "Gucci", price: 20000, available: true, images: ["images/wgucci.jpg", "images/wgucci-2.jpg", "images/wgucci-3.jpg", "images/wgucci-4.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wchanel", name: "Chanel", price: 20000, available: true, images: ["images/wchanel.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wpatek", name: "Patek Philippe", price: 20000, available: true, images: ["images/wpatek-1.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wpodegard", name: "Podegar Diamond", price: 20000, available: true, images: ["images/wpodegarD-1.jpg", "images/wpodegarD-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wseiko", name: "Seiko", price: 20000, available: true, images: ["images/wseiko.jpg", "images/wseiko-1.jpg", "images/wseiko-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wnaidu", name: "Naidu", price: 25000, available: true, images: ["images/wnaidu-1.jpg", "images/wnaidu-2.jpg"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] }
@@ -925,6 +1008,27 @@
       /* page 3 */
     ]);
     /* ================= end of editable block ================= */
+
+    /* Women's watches have a slug starting with "w". The shop list is shuffled once per page load
+       and then interleaved, so men's and women's watches are mixed instead of all men first. */
+    function isWomen(p) { return p.gender === "women" || /^w/.test(p.slug); }
+    function shuffle(a) {
+      a = a.slice();
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function mixOrder(list) {
+      var men = shuffle(list.filter(function (p) { return !isWomen(p); }));
+      var women = shuffle(list.filter(isWomen));
+      var out = [], ratio = men.length / Math.max(1, women.length), owed = 0;
+      while (men.length || women.length) {
+        owed += 1;
+        if (women.length && (owed >= ratio || !men.length)) { out.push(women.shift()); owed -= ratio; }
+        else if (men.length) out.push(men.shift());
+      }
+      return out;
+    }
+    PRODUCTS = mixOrder(PRODUCTS);
 
     var homeView = document.getElementById("home-view");
     var view = document.getElementById("shop-view");
@@ -987,12 +1091,22 @@
         p.price + " " + naira(p.price) + " " + now(p) + " " + naira(now(p)) + " " + (p.available ? "available" : "sold out")).toLowerCase();
     }
 
+    /* gender: "all", "men" or "women" */
+    var gender = "all";
+    function genderOf(p) { return isWomen(p) ? "women" : "men"; }
+    var GW = { men: "men", mens: "men", "men's": "men", man: "men", male: "men", gents: "men",
+               women: "women", womens: "women", "women's": "women", woman: "women", lady: "women", ladies: "women", female: "women" };
+
     function filtered() {
       var words = query.toLowerCase().split(/\s+/).filter(Boolean);
-      if (!words.length) return PRODUCTS;
-      return PRODUCTS.filter(function (p) {
+      var pool = gender === "all" ? PRODUCTS : PRODUCTS.filter(function (p) { return genderOf(p) === gender; });
+      if (!words.length) return pool;
+      return pool.filter(function (p) {
         var hay = searchText(p).replace(/,/g, "");
-        return words.every(function (w) { return hay.indexOf(w.replace(/,/g, "")) !== -1; });
+        return words.every(function (w) {
+          if (GW[w]) return genderOf(p) === GW[w];
+          return hay.indexOf(w.replace(/,/g, "")) !== -1;
+        });
       });
     }
 
@@ -1003,15 +1117,17 @@
       var start = (page - 1) * PAGE_SIZE;
 
       if (!list.length) {
-        grid.innerHTML = '<li class="empty"><strong>No watches found</strong>Nothing matches "' + esc(query.trim()) +
-          '". Try a different word, like a brand, colour or strap type.<br><button type="button" data-clear>Show all watches</button></li>';
+        grid.innerHTML = '<li class="empty"><strong>No watches found</strong>Nothing matches' + (query.trim() ? ' "' + esc(query.trim()) + '"' : ' this filter') +
+          '. Try a different word, like a brand, colour or strap type.<br><button type="button" data-clear>Show all watches</button></li>';
         searchStatus.textContent = "";
         pager.innerHTML = "";
+        syncTabs();
         return;
       }
 
       grid.innerHTML = list.slice(start, start + PAGE_SIZE).map(cardHTML).join("");
 
+      syncTabs();
       searchStatus.textContent = query.trim()
         ? list.length + (list.length === 1 ? " watch" : " watches") + ' found for "' + query.trim() + '"'
         : "";
@@ -1025,6 +1141,35 @@
       h += '<button class="pager__btn" type="button" data-page="' + (page + 1) + '" aria-label="Next page"' + (page === pages ? " disabled" : "") + '>' + ICON.arrow + '</button>';
       pager.innerHTML = h;
     }
+
+    var browseBtn = document.getElementById("browse-btn");
+    var browseMenu = document.getElementById("browse-menu");
+    function toggleBrowse(open) {
+      browseMenu.hidden = !open;
+      browseBtn.setAttribute("aria-expanded", String(open));
+    }
+    function syncTabs() {
+      browseMenu.querySelectorAll("[data-gender]").forEach(function (b) {
+        var on = b.getAttribute("data-gender") === gender;
+        b.setAttribute("aria-pressed", String(on));
+        if (on) document.getElementById("browse-label").textContent = b.getAttribute("data-label");
+      });
+    }
+    browseBtn.addEventListener("click", function () { toggleBrowse(browseMenu.hidden); });
+    browseMenu.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-gender]");
+      if (!b) return;
+      gender = b.getAttribute("data-gender");
+      page = 1;
+      toggleBrowse(false);
+      renderGrid();
+    });
+    document.addEventListener("click", function (e) {
+      if (!browseMenu.hidden && !e.target.closest("#browse")) toggleBrowse(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !browseMenu.hidden) { toggleBrowse(false); browseBtn.focus(); }
+    });
 
     function setQuery(q) {
       query = q;
@@ -1047,7 +1192,7 @@
       if (e.key === "Escape" && searchInput.value) { searchInput.value = ""; setQuery(""); }
     });
 
-    function clearSearch() { searchInput.value = ""; setQuery(""); searchInput.focus(); }
+    function clearSearch() { searchInput.value = ""; gender = "all"; setQuery(""); searchInput.focus(); }
     searchClear.addEventListener("click", clearSearch);
     grid.addEventListener("click", function (e) { if (e.target.closest("[data-clear]")) clearSearch(); });
 

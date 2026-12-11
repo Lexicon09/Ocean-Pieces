@@ -23,7 +23,7 @@
     --font-nav: "Gelasio", Georgia, "Times New Roman", serif;
     --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     /* >>> Paste your ORIGINAL --hero-photo line here if you used a base64 image, or keep this path. <<< */
-    --hero-photo: url("images/hero2.png");
+    --hero-photo: url("images/hero2.webp");
     color-scheme: dark;
   }
 
@@ -151,7 +151,7 @@
   .search__clear:hover { color: var(--navy); }
   .search__clear:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
   .search.has-value .search__clear { display: grid; }
-  .browse { position: relative; display: inline-block; margin: 0 0 clamp(20px, 3vw, 28px); }
+  .browse { position: relative; display: inline-block; margin: 0; }
   .browse__btn {
     display: inline-flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 22px;
     border: 1px solid rgba(17, 20, 24, 0.18); border-radius: 999px; background: #fff; color: var(--ink);
@@ -238,13 +238,22 @@
   @media (min-width: 768px) {
     .hero__content { max-width: 960px; }
     .hero__title { white-space: nowrap; }
+    .site-header__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+    .brand { justify-self: start; }
+    .site-nav-wrap { justify-self: center; }
+    .header-tools { justify-self: end; }
+    .header-tools .search { flex: 0 1 auto; width: clamp(150px, 17vw, 260px); min-width: 0; }
+    .header-tools .search__input { height: 42px; font-size: 0.9rem; }
   }
   @media (min-width: 1100px) { .card { grid-template-columns: minmax(0, 58%) minmax(0, 1fr); } }
 
   /* ---------- Mobile ---------- */
   @media (max-width: 767px) {
-    .site-header__inner { flex-wrap: wrap; gap: 0 16px; padding-inline: 0; }
-    .nav-toggle { display: inline-flex; margin-left: auto; }
+    .site-header__inner { flex-wrap: wrap; gap: 0 8px; padding-inline: 0; }
+    .site-header .header-tools { display: contents; }
+    .cart-link { order: 1; margin-left: auto; margin-right: 6px; }
+    .header-tools .search { order: 3; flex: 1 1 100%; width: 100%; margin-top: 8px; }
+    .nav-toggle { display: inline-flex; order: 2; }
     .site-nav-wrap {
       position: fixed; top: 0; bottom: 0; right: 0; z-index: 100; width: min(82vw, 320px);
       display: flex; flex-direction: column; overflow-y: auto; background: var(--paper);
@@ -303,6 +312,7 @@
   }
 
   html { scroll-padding-top: 106px; }
+  @media (max-width: 767px) { html { scroll-padding-top: 150px; } }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 99; background: var(--paper); }
 
   /* ---------- Shared section pieces ---------- */
@@ -541,30 +551,84 @@
 
   /* ---------- Sale banner ---------- */
   .promo {
-    position: relative; z-index: 101; color: #fff; background-color: var(--hero-deep);
-    background-image: radial-gradient(60% 220% at 0% 50%, rgba(143, 196, 192, 0.20), transparent 70%), radial-gradient(40% 200% at 100% 50%, rgba(13, 42, 92, 0.55), transparent 70%);
-    border-bottom: 1px solid rgba(143, 196, 192, 0.35);
-    padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
-    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    position: relative; z-index: 101; overflow: hidden; color: #fff;
+    background-color: #8f0b19;
+    background-image:
+      radial-gradient(50% 200% at 6% 50%, rgba(255, 130, 120, 0.40), transparent 65%),
+      radial-gradient(40% 200% at 96% 50%, rgba(255, 90, 80, 0.30), transparent 70%),
+      linear-gradient(100deg, #5e0610 0%, #a50f1e 32%, #d62839 58%, #8f0b19 100%);
+    padding: 6px max(16px, env(safe-area-inset-right, 0px)) 9px max(16px, env(safe-area-inset-left, 0px));
+    padding-top: calc(6px + env(safe-area-inset-top, 0px));
   }
   .promo[hidden] { display: none; }
-  .promo__inner { max-width: 1280px; margin-inline: auto; padding-inline: clamp(0px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; }
-  .promo__text { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-  .promo__text em { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.3rem; color: var(--teal-soft); }
-  .promo__text span { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
-  .promo__clock {
-    display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px; border-radius: 999px;
-    border: 1px solid rgba(143, 196, 192, 0.55); background: rgba(255, 255, 255, 0.04);
-    font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; line-height: 1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+  /* falling snow */
+  .promo::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.85;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90px 10px, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 150px 60px, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1.5px 1.5px at 210px 25px, #fff, transparent),
+      radial-gradient(2px 2px at 60px 70px, rgba(255,255,255,0.8), transparent);
+    background-size: 240px 90px;
+    animation: promo-snow 7s linear infinite;
   }
-  .promo__clock i { font-style: normal; color: var(--teal-soft); animation: promo-blink 1s steps(2, start) infinite; }
+  /* candy-cane edge */
+  .promo::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; pointer-events: none;
+    background: repeating-linear-gradient(135deg, #fff 0 7px, #e11d2e 7px 14px);
+    background-size: 20px 20px;
+    animation: promo-cane 1.6s linear infinite;
+  }
+  .promo__inner {
+    position: relative; z-index: 1; max-width: 1280px; margin-inline: auto; padding-inline: clamp(0px, 3vw, 40px);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px;
+  }
+  .promo__lead { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .promo__text { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+  .promo__text em { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.1rem; color: #ffe3a3; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+  .promo__off { font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.12em; }
+  .promo__off i {
+    font-style: normal; font-size: 1.2rem; letter-spacing: 0.02em;
+    background: linear-gradient(100deg, #ffd873 0%, #fff6d6 35%, #ffd873 55%, #f2b640 100%); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    animation: promo-shine 3s ease-in-out infinite;
+  }
+  .promo__text span { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.9); }
+
+  .promo__clock { display: inline-flex; align-items: center; gap: 6px; }
+  .promo__ends { margin-right: 6px; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #ffe3a3; }
+  .tile {
+    position: relative; width: 40px; padding: 3px 0 2px; display: grid; justify-items: center; gap: 0; border-radius: 6px; color: #8f0b19;
+    background: linear-gradient(180deg, #ffffff 0%, #ffeceb 100%);
+    box-shadow: 0 4px 10px rgba(40, 0, 6, 0.4), inset 0 -2px 0 #f4c95d; perspective: 200px;
+  }
+  .tile::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 3px); height: 1px; background: rgba(143, 11, 25, 0.18); pointer-events: none; }
+  .tile span { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.1; font-variant-numeric: tabular-nums; transform-origin: 50% 0; }
+  .tile span.flip { animation: promo-flip 0.45s ease-out; }
+  .tile small { font-size: 0.45rem; letter-spacing: 0.14em; text-transform: uppercase; color: #b3414d; }
+  .tile-sep { font-style: normal; font-family: var(--font-display); font-size: 1rem; color: #ffe3a3; animation: promo-blink 1s steps(2, start) infinite; }
+  .promo.is-urgent .tile--s { animation: promo-glow 1s ease-in-out infinite; }
+
+  @keyframes promo-snow { to { background-position: -30px 90px; } }
+  @keyframes promo-cane { to { background-position: 20px 0; } }
+  @keyframes promo-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  @keyframes promo-flip { from { transform: rotateX(-90deg); opacity: 0.2; } to { transform: none; opacity: 1; } }
   @keyframes promo-blink { 50% { opacity: 0.25; } }
+  @keyframes promo-glow { 50% { box-shadow: 0 0 0 3px rgba(255, 227, 163, 0.9), 0 0 22px 6px rgba(255, 200, 80, 0.6), inset 0 -2px 0 #f4c95d; } }
   @media (max-width: 760px) {
-    .promo__inner { justify-content: center; text-align: center; }
-    .promo__text { justify-content: center; width: 100%; }
-    .promo__clock { font-size: 1rem; padding: 6px 14px; }
+    .promo__inner { justify-content: center; text-align: center; gap: 4px 10px; }
+    .promo__lead { justify-content: center; }
+    .promo__text { justify-content: center; }
+    .promo__text { gap: 0 10px; }
+    .promo__text em { font-size: 1rem; }
+    .promo__ends { display: none; }
+    .tile { width: 38px; }
+    .tile span { font-size: 1rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .promo__clock i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .promo::before, .promo::after, .promo__off i, .tile span.flip, .tile-sep, .promo.is-urgent .tile--s { animation: none; }
+  }
 
   /* ---------- Sale prices ---------- */
   .price-now { color: var(--navy); font-weight: 600; }
@@ -620,14 +684,79 @@
     .pop__stage, .pop__backdrop, .pop__seal .ring, .pop__cta, .pop__cta::after { animation: none; }
     .pop__confetti { display: none; }
   }
+
+  /* ---------- Header tools and cart ---------- */
+  .header-tools { display: flex; align-items: center; gap: 10px; }
+  .cart-link { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(17, 20, 24, 0.18); border-radius: 6px; background: #fff; color: var(--ink); transition: color 0.2s ease, border-color 0.2s ease; }
+  .cart-link svg { width: 24px; height: 24px; }
+  .cart-link:hover { color: var(--navy); border-color: var(--navy); }
+  .cart-link:focus-visible { outline-color: var(--navy); }
+  .cart-count {
+    position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center;
+    border-radius: 999px; background: var(--navy); color: #fff; font-size: 0.68rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  .cart-count[hidden] { display: none; }
+  .cart-count.bump { animation: cart-bump 0.4s ease; }
+  @keyframes cart-bump { 50% { transform: scale(1.35); } }
+  @media (prefers-reduced-motion: reduce) { .cart-count.bump { animation: none; } .cart-link { transition: none; } }
+
+  .detail__actions { display: grid; gap: 12px; }
+  button.btn-buy { width: 100%; border: 0; cursor: pointer; }
+  button.btn-buy--ghost { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+  button.btn-buy--ghost:hover { background: #eef2f9; color: var(--navy); }
+  .detail__added { margin: 0; font-size: 0.9rem; color: #1f7a4d; }
+  .detail__added:empty { display: none; }
+  .detail__added a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+
+  .paycard__title:focus { outline: none; }
+  .paycard__sub { margin: 20px 0 4px; font-family: var(--font-nav); font-weight: 500; font-size: 1.1rem; }
+  .paycard .totals { padding-bottom: 4px; }
+  .cart-empty { text-align: center; }
+  .cart-empty .btn-buy { max-width: 280px; margin: 16px auto 0; }
+  .cart-list { margin: 0; padding: 0; list-style: none; }
+  .cart-item { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+  .cart-item__img {
+    grid-row: 1 / span 2; position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; display: grid; place-items: center; color: var(--ph-ink);
+    background: repeating-linear-gradient(135deg, var(--ph-bg) 0 10px, rgba(17, 20, 24, 0.08) 10px 20px); border: 1px solid var(--line);
+  }
+  .cart-item__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cart-item__img svg { width: 28px; height: 28px; }
+  .cart-item__name { margin: 0; font-family: var(--font-nav); font-size: 1rem; line-height: 1.25; }
+  .cart-item__name a:hover { color: var(--navy); }
+  .cart-item__each { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cart-item__line { grid-column: 3; grid-row: 1; margin: 0; font-weight: 500; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
+  .cart-item__ctl { grid-column: 2 / span 2; grid-row: 2; display: flex; align-items: center; gap: 12px; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid rgba(17, 20, 24, 0.22); border-radius: 6px; background: #fff; }
+  .qty button { width: 34px; height: 34px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-size: 1.1rem; cursor: pointer; }
+  .qty button:hover:not(:disabled) { color: var(--navy); background: #eef2f9; }
+  .qty button:disabled { opacity: 0.35; cursor: default; }
+  .qty button:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+  .qty output { min-width: 28px; text-align: center; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  .cart-item__rm { padding: 6px 2px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.82rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .cart-item__rm:hover { color: #b3261e; }
+  .cart-item__rm:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  @media (max-width: 520px) { .cart-item { grid-template-columns: 64px minmax(0, 1fr) auto; } }
 </style>
 </head>
 <body>
 <div class="promo" id="promo" role="region" aria-label="Sale announcement">
   <div class="promo__inner">
-    <p class="promo__text"><em>Christmas Sale</em><span>20% off every watch</span></p>
+    <div class="promo__lead">
+      <p class="promo__text">
+        <em>Christmas Sale</em>
+        <b class="promo__off"><i>20%</i> OFF</b>
+        <span>every watch</span>
+      </p>
+    </div>
     <div class="promo__clock" role="timer" aria-label="Time left in the sale, days, hours, minutes and seconds">
-      <span id="cd-d">00</span><i>:</i><span id="cd-h">00</span><i>:</i><span id="cd-m">00</span><i>:</i><span id="cd-s">00</span>
+      <span class="promo__ends">Ends in</span>
+      <div class="tile"><span id="cd-d">00</span><small>Days</small></div>
+      <i class="tile-sep" aria-hidden="true">:</i>
+      <div class="tile"><span id="cd-h">00</span><small>Hrs</small></div>
+      <i class="tile-sep" aria-hidden="true">:</i>
+      <div class="tile"><span id="cd-m">00</span><small>Min</small></div>
+      <i class="tile-sep" aria-hidden="true">:</i>
+      <div class="tile tile--s"><span id="cd-s">00</span><small>Sec</small></div>
     </div>
   </div>
 </div>
@@ -653,6 +782,19 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <div class="header-tools">
+        <form class="search" id="search-form" role="search" autocomplete="off">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input class="search__input" id="search-input" type="search" name="q" placeholder="Search watches" aria-label="Search watches" enterkeyhint="search">
+          <button class="search__clear" id="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+        </form>
+      <a class="cart-link" id="cart-link" href="#cart" aria-label="Cart, 0 items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </a>
+    </div>
   </div>
   <div class="nav-backdrop" aria-hidden="true"></div>
 </header>
@@ -687,15 +829,6 @@
     <div class="featured__inner">
       <div class="featured__head">
         <h2 class="featured__title" id="featured-title">Collections</h2>
-        <form class="search" id="search-form" role="search" autocomplete="off">
-          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-          <input class="search__input" id="search-input" type="search" name="q" placeholder="Search watches, e.g. gold, leather, Omega" aria-label="Search watches" enterkeyhint="search">
-          <button class="search__clear" id="search-clear" type="button" aria-label="Clear search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-          </button>
-        </form>
-      </div>
-
       <div class="browse" id="browse">
         <button class="browse__btn" id="browse-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="browse-menu">
           <span id="browse-label">A</span>
@@ -707,6 +840,8 @@
           <li><button type="button" data-gender="women" data-label="Women's Watches" aria-pressed="false">Women's Watches</button></li>
         </ul>
       </div>
+      </div>
+
 
       <p class="search__status" id="search-status" role="status" aria-live="polite"></p>
       <ul class="grid" id="product-grid"></ul>
@@ -878,27 +1013,27 @@
        Every watch needs its own unique slug. The first image is used on the card.
        Prices below are the ORIGINAL prices; the sale discount is applied automatically. */
     var PRODUCTS = [
-      { slug: "tissot", name: "Tissot PRX", price: 24000, available: true, images: ["images/Tissot PRX-1.jpeg", "images/Tissot PRX-2.jpeg"],
+      { slug: "tissot", name: "Tissot PRX", price: 24000, available: true, images: ["images/Tissot PRX-1.webp", "images/Tissot PRX-2.webp"],
         short: "",
         long: "A 1970s-inspired retro sports watch with a tonneau-shaped case, a gold-toned bezel, and a blue waffle dial with a date window at 3 o'clock.",
         specs: [["Movement", "Automatic"], ["Strap", "Two-tone Stainless Steel"]] },
-      { slug: "omega", name: "Omega Moonphase Tourbillon", price: 60000, available: true, images: ["images/Omega-1.jpeg", "images/Omega-2.jpeg"],
+      { slug: "omega", name: "Omega Moonphase Tourbillon", price: 60000, available: true, images: ["images/Omega-1.webp", "images/Omega-2.webp"],
         short: "",
         long: "A classic dress watch with a cream dial, blue indexes, a moon phase display, and an open tourbillon-style window. Rose gold case.",
         specs: [["Movement", "Automatic"], ["Strap", "Leather"]] },
-      { slug: "tag", name: "Tag Heuer", price: 31000, available: true, images: ["images/Tag-1.jpeg", "images/Tag-2.jpeg"],
+      { slug: "tag", name: "Tag Heuer", price: 31000, available: true, images: ["images/Tag-1.webp", "images/Tag-2.webp"],
         short: "",
         long: "A bold racing-inspired chronograph with a black case, a tachymeter bezel, and a blue, light blue and orange dial with three silver sub-dials and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Leather"]] },
-      { slug: "patek", name: "Patek Philippe", price: 34500, available: true, images: ["images/Patek-1.jpeg", "images/Patek-2.jpg"],
+      { slug: "patek", name: "Patek Philippe", price: 34500, available: true, images: ["images/Patek-1.webp", "images/Patek-2.webp"],
         short: "",
         long: "A refined dress chronograph with a silver case, a white skeletonized dial with Roman numerals, a moon phase sub-dial, and a date window at 6 o'clock.",
         specs: [["Movement", "Automatic"], ["Strap", "Leather"]] },
-      { slug: "carrera", name: "Tag Heuer Carrera", price: 31000, available: true, images: ["images/Carrera-1.jpeg", "images/Carrera-2.jpeg"],
+      { slug: "carrera", name: "Tag Heuer Carrera", price: 31000, available: true, images: ["images/Carrera-1.webp", "images/Carrera-2.webp"],
         short: "",
         long: "A refined dress chronograph with a silver case, a white skeletonized dial with Roman numerals, a moon phase sub-dial, and a date window at 6 o'clock.",
         specs: [["Movement", "Mechanical movement"], ["Strap", "Leather"]] },
-      { slug: "cartier", name: "Cartier", price: 33000, available: true, images: ["images/Cartier-1.jpeg", "images/Cartier-2.jpeg"],
+      { slug: "cartier", name: "Cartier", price: 33000, available: true, images: ["images/Cartier-1.webp", "images/Cartier-2.webp"],
         short: "",
         long: "A sporty rose gold-toned chronograph with a black textured dial, large Arabic numerals, three sub-dials and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Leather"]] }
@@ -907,112 +1042,112 @@
     PRODUCTS = PRODUCTS.concat([
       /* rest of page 1 */
       { slug: "chenxi", name: "Chenxi Rectangular Roman", price: 30000, available: true,
-        images: ["images/Chenxi-1.jpeg", "images/Chenxi-2.jpeg"],
+        images: ["images/Chenxi-1.webp", "images/Chenxi-2.webp"],
         short: "",
         long: "A classic rectangular watch with a rose gold-toned case, a brown dial with Roman numerals, a small seconds sub-dial at 6 o'clock and a date window at 3 o'clock.",
         specs: [["Movement", "Quartz"], ["Strap", "Faux Leather"]] },
       { slug: "audemars", name: "Audemars Piguet", price: 30000, available: true,
-        images: ["images/Audemars Piguet-1.jpeg", "images/Audemars Piguet-2.jpeg"],
+        images: ["images/Audemars Piguet-1.webp", "images/Audemars Piguet-2.webp"],
         short: "",
         long: "A sporty chronograph with a black octagonal bezel, a green textured dial, silver sub-dials and a date window at 4 o'clock. Includes a black bracelet accessory.",
         specs: [["Movement", "Quartz"], ["Strap", "Steel bracelet"]] },
 
       /* page 2 */
       { slug: "muller", name: "Franck Muller", price: 30000, available: true,
-        images: ["images/Franck Muller-1.jpeg"],
+        images: ["images/Franck Muller-1.webp"],
         short: "",
         long: "A curved tonneau-case chronograph with a rose gold-toned case, a deep blue dial with large Arabic numerals, three sub-dials and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Leather"]] },
       { slug: "hislon", name: "Hislon 1928 Ultra Slim", price: 30000, available: true,
-        images: ["images/Hislon-1.jpeg", "images/Hislon-2.jpeg"],
+        images: ["images/Hislon-1.webp", "images/Hislon-2.webp"],
         short: "",
         long: "An ultra-slim watch with a black octagonal case, a green grooved dial with slim silver indexes, and a sapphire-marked crystal.",
         specs: [["Movement", "Quartz"], ["Strap", "Metal Bracelet"]] },
-      { slug: "tissot-couturier", name: "Tissot Couturier", price: 30500, available: true, images: ["images/Tissot-1.jpeg", "images/Tissot-2.jpeg"],
+      { slug: "tissot-couturier", name: "Tissot Couturier", price: 30500, available: true, images: ["images/Tissot-1.webp", "images/Tissot-2.webp"],
         short: "",
         long: "A classic chronograph with a gold-toned case, a gold textured dial with a tachymeter scale, three sub-dials and a date window at 3 o'clock.",
         specs: [["Movement", "Quartz"], ["Strap", "Black leather"]] },
-      { slug: "mtx", name: "MTX", price: 30500, available: true, images: ["images/MTX-1.jpeg"],
+      { slug: "mtx", name: "MTX", price: 30500, available: true, images: ["images/MTX-1.webp"],
         short: "",
         long: "A sporty black chronograph-style watch with a cushion-shaped case, a black dial with gold hands and markers, two sub-dials, an open gear detail and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Black Rubber"]] },
-      { slug: "geneve", name: "Patek Geneve", price: 30500, available: true, images: ["images/Patek Geneve-1.jpeg"],
+      { slug: "geneve", name: "Patek Geneve", price: 30500, available: true, images: ["images/Patek Geneve-1.webp"],
         short: "",
         long: "An ultra-thin dress watch with a gold-toned case, a white dial with gold indexes and hands, a date window and a Calatrava cross detail.",
         specs: [["Movement", "Quartz"], ["Strap", "Black Textured Strap"]] },
-      { slug: "podegarblack", name: "Poedagar Square Skeleton-Style", price: 30500, available: true, images: ["images/Podegar black.jpeg", "images/Podegar black-2.jpeg"],
+      { slug: "podegarblack", name: "Poedagar Square Skeleton-Style", price: 30500, available: true, images: ["images/Podegar black.webp", "images/Podegar black-2.webp"],
         short: "",
         long: "A bold square watch with a black case, an open skeleton-style dial with rose gold and white accents, chronograph sub-dials and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Black Leather with Contrast Stitching"]] },
-      { slug: "quartz", name: "Poedagar Day-Date Watch", price: 25000, available: true, images: ["images/Podegar Quartz.jpeg", "images/Podegar Quartz-2.jpg"],
+      { slug: "quartz", name: "Poedagar Day-Date Watch", price: 25000, available: true, images: ["images/Podegar Quartz.webp", "images/Podegar Quartz-2.webp"],
         short: "",
         long: "A classic round watch with a silver-toned case, a black dial with slim silver indexes, and a day and date window at 3 o'clock.",
         specs: [["Movement", "Quartz"], ["Strap", "Black leather"]] },
-      { slug: "seiko", name: "Seiko Presage Open Heart", price: 30500, available: true, images: ["images/Seiko-1.jpeg", "images/Seiko-2.jpeg"],
+      { slug: "seiko", name: "Seiko Presage Open Heart", price: 30500, available: true, images: ["images/Seiko-1.webp", "images/Seiko-2.webp"],
         short: "",
         long: "A refined dress watch with a gold-toned case, a white sunburst dial with gold indexes and hands, and an open-heart window at 9 o'clock showing the balance wheel.",
         specs: [["Movement", "Automatic"], ["Strap", "Gold-tone Stainless Steel Bracelet"]] },
-      { slug: "casio", name: "Casio Gold Roman Dial", price: 20500, available: true, images: ["images/Casio-1.jpeg", "images/Casio-2.jpeg"],
+      { slug: "casio", name: "Casio Gold Roman Dial", price: 20500, available: true, images: ["images/Casio-1.webp", "images/Casio-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "patek-philippe1", name: "Patek Philippe", price: 185000, available: true, images: ["images/Patek Philippe-1.jpg", "images/Patek Philippe-2.jpg"],
+      { slug: "patek-philippe1", name: "Patek Philippe", price: 185000, available: true, images: ["images/Patek Philippe-1.webp", "images/Patek Philippe-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "patek-geneve", name: "Patek Philippe Geneve", price: 27500, available: true, images: ["images/PPG-1.jpg", "images/PPG-2.jpg"],
+      { slug: "patek-geneve", name: "Patek Philippe Geneve", price: 27500, available: true, images: ["images/PPG-1.webp", "images/PPG-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "patek-geneve2", name: "Patek Philippe Geneve", price: 32000, available: true, images: ["images/PPG2-1.jpg", "images/PPG2-2.jpg"],
+      { slug: "patek-geneve2", name: "Patek Philippe Geneve", price: 32000, available: true, images: ["images/PPG2-1.webp", "images/PPG2-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "patek-chain", name: "Patek Philippe Geneve", price: 34000, available: true, images: ["images/PCHAIN-1.jpg", "images/PCHAIN-2.jpg"],
+      { slug: "patek-chain", name: "Patek Philippe Geneve", price: 34000, available: true, images: ["images/PCHAIN-1.webp", "images/PCHAIN-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wpodegar", name: "Podegar", price: 25000, available: true, images: ["images/WPODEGAR-1.jpg", "images/WPODEGAR-2.jpg"],
+      { slug: "wpodegar", name: "Podegar", price: 25000, available: true, images: ["images/WPODEGAR-1.webp", "images/WPODEGAR-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wlongines", name: "Longines", price: 20000, available: true, images: ["images/wlongines.jpg", "images/wlongines-2.jpg"],
+      { slug: "wlongines", name: "Longines", price: 20000, available: true, images: ["images/wlongines.webp", "images/wlongines-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wgucci", name: "Gucci", price: 20000, available: true, images: ["images/wgucci.jpg", "images/wgucci-2.jpg", "images/wgucci-3.jpg", "images/wgucci-4.jpg"],
+      { slug: "wgucci", name: "Gucci", price: 20000, available: true, images: ["images/wgucci.webp", "images/wgucci-2.webp", "images/wgucci-3.webp", "images/wgucci-4.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wchanel", name: "Chanel", price: 20000, available: true, images: ["images/wchanel.jpg"],
+      { slug: "wchanel", name: "Chanel", price: 20000, available: true, images: ["images/wchanel.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wpatek", name: "Patek Philippe", price: 20000, available: true, images: ["images/wpatek-1.jpg"],
+      { slug: "wpatek", name: "Patek Philippe", price: 20000, available: true, images: ["images/wpatek-1.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wpodegard", name: "Podegar Diamond", price: 20000, available: true, images: ["images/wpodegarD-1.jpg", "images/wpodegarD-2.jpg"],
+      { slug: "wpodegard", name: "Podegar Diamond", price: 20000, available: true, images: ["images/wpodegarD-1.webp", "images/wpodegarD-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wseiko", name: "Seiko", price: 20000, available: true, images: ["images/wseiko.jpg", "images/wseiko-1.jpg", "images/wseiko-2.jpg"],
+      { slug: "wseiko", name: "Seiko", price: 20000, available: true, images: ["images/wseiko.webp", "images/wseiko-1.webp", "images/wseiko-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wnaidu", name: "Naidu", price: 25000, available: true, images: ["images/wnaidu-1.jpg", "images/wnaidu-2.jpg"],
+      { slug: "wnaidu", name: "Naidu", price: 25000, available: true, images: ["images/wnaidu-1.webp", "images/wnaidu-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "cartiersq", name: "Cartier Square", price: 28000, available: true, images: ["images/Cartier sq-1.jpg", "images/Cartier sq-2.jpg", "images/Cartier sq-3.jpg"],
+      { slug: "cartiersq", name: "Cartier Square", price: 28000, available: true, images: ["images/Cartier sq-1.webp", "images/Cartier sq-2.webp", "images/Cartier sq-3.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "rick", name: "Rick", price: 27000, available: true, images: ["images/Rick-1.jpg", "images/Rick-2.jpg"],
+      { slug: "rick", name: "Rick", price: 27000, available: true, images: ["images/Rick-1.webp", "images/Rick-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
-      { slug: "wcalvin", name: "Calvin Klein", price: 25000, available: true, images: ["images/wcalvin-1.jpg", "images/wcalvin-2.jpg"],
+      { slug: "wcalvin", name: "Calvin Klein", price: 25000, available: true, images: ["images/wcalvin-1.webp", "images/wcalvin-2.webp"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] }
@@ -1048,6 +1183,7 @@
     var grid = document.getElementById("product-grid");
 
     var ICON = {
+      bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
       watch: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 4h14l1.5 7h-17zM17 44h14l1.5-7h-17z"/><circle cx="24" cy="24" r="12"/><path d="M24 18v6l4 3"/></svg>',
       arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
       back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
@@ -1199,13 +1335,19 @@
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
     });
 
-    searchInput.addEventListener("input", function () { setQuery(searchInput.value); });
+    searchInput.addEventListener("input", function () {
+      setQuery(searchInput.value);
+      if (!searchInput.value.trim()) return;
+      if (!view.hidden) { location.hash = "#shop"; return; }
+      var r = document.getElementById("shop").getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.6 || r.bottom < 120) document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    });
     searchForm.addEventListener("submit", function (e) { e.preventDefault(); searchInput.blur(); });
     searchInput.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && searchInput.value) { searchInput.value = ""; setQuery(""); }
     });
 
-    function clearSearch() { searchInput.value = ""; gender = "all"; setQuery(""); searchInput.focus(); }
+    function clearSearch() { searchInput.value = ""; gender = "all"; setQuery(""); }
     searchClear.addEventListener("click", clearSearch);
     grid.addEventListener("click", function (e) { if (e.target.closest("[data-clear]")) clearSearch(); });
 
@@ -1231,7 +1373,7 @@
         return '<div class="specs__row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
       }).join("");
       var buy = p.available
-        ? '<a class="btn-buy" href="#pay-' + p.slug + '">Buy now' + ICON.arrow + '</a>'
+        ? '<div class="detail__actions"><a class="btn-buy" href="#pay-' + p.slug + '">Buy now' + ICON.arrow + '</a><button class="btn-buy btn-buy--ghost" type="button" data-add="' + p.slug + '">' + ICON.bag + 'Add to cart</button></div><p class="detail__added" id="added-msg" role="status" aria-live="polite"></p>'
         : '<span class="btn-buy" aria-disabled="true">Sold out</span>';
       return '<section class="section pview"><div class="section__inner">' +
         stepper() +
@@ -1244,7 +1386,7 @@
             '<p class="pill' + (p.available ? "" : " pill--out") + '"><span class="pill__dot"></span>' + (p.available ? "Available" : "Sold out") + '</p>' +
             '<p class="detail__desc">' + esc(p.long) + '</p>' +
             '<dl class="specs">' + specs + '</dl>' + buy +
-            '<p class="detail__note">Pay by bank transfer, then send your receipt on WhatsApp and we will arrange delivery.</p>' +
+            '<p class="detail__note">Buy now checks out just this watch. To order more than one, add them to your cart and pay one delivery fee for everything. Then pay by bank transfer and send your receipt on WhatsApp.</p>' +
           '</div>' +
         '</div></div></section>';
     }
@@ -1322,14 +1464,144 @@
       document.getElementById("pay-wa").href = waLink(payMsg(p, d));
     }
 
-    /* ----- Routing: #product-name and #pay-name show these pages, everything else shows the landing page ----- */
+    /* ----- Cart ----- */
+    var CART_KEY = "op-cart", MAX_QTY = 10;
+    var cart = [], cartDelivery = 0;
+    function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (err) {} }
+    function loadCart() {
+      var raw = [];
+      try { raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (err) {}
+      cart = [];
+      (Array.isArray(raw) ? raw : []).forEach(function (c) {
+        var p = c && find(c.slug), q = c ? Math.min(MAX_QTY, Math.floor(Number(c.qty))) : 0;
+        if (p && p.available && q > 0 && !cartItem(c.slug)) cart.push({ slug: c.slug, qty: q });
+      });
+    }
+    function cartItem(slug) {
+      for (var i = 0; i < cart.length; i++) if (cart[i].slug === slug) return cart[i];
+      return null;
+    }
+    function cartCount() { return cart.reduce(function (n, c) { return n + c.qty; }, 0); }
+    function updateBadge(bump) {
+      var n = cartCount(), el = document.getElementById("cart-count"), link = document.getElementById("cart-link");
+      el.textContent = n > 99 ? "99+" : String(n);
+      el.hidden = n === 0;
+      link.setAttribute("aria-label", "Cart, " + n + (n === 1 ? " item" : " items"));
+      if (bump) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+    }
+    function addToCart(slug) {
+      var it = cartItem(slug);
+      if (it) it.qty = Math.min(MAX_QTY, it.qty + 1); else cart.push({ slug: slug, qty: 1 });
+      saveCart(); updateBadge(true);
+      return cartItem(slug).qty;
+    }
+
+    /* The delivery fee is added once for the whole cart, not per watch */
+    function cartTotals() {
+      var sub = 0, pay = 0, items = 0;
+      cart.forEach(function (c) { var p = find(c.slug); sub += p.price * c.qty; pay += now(p) * c.qty; items += c.qty; });
+      var fee = cart.length ? DELIVERY[cartDelivery].fee : 0;
+      return { sub: sub, disc: sub - pay, fee: fee, total: pay + fee, items: items };
+    }
+    function cartMsg() {
+      var t = cartTotals(), d = DELIVERY[cartDelivery];
+      var lines = cart.map(function (c) { var p = find(c.slug); return "- " + c.qty + " x " + p.name + " (" + naira(now(p) * c.qty) + ")"; });
+      return "Hello Ocean Pieces, I have paid " + naira(t.total) + " for my order:\n" + lines.join("\n") +
+        "\nDelivery to " + d.name + " (" + naira(d.fee) + ", charged once). Here is my receipt.";
+    }
+
+    function cartHTML() {
+      if (!cart.length) {
+        return '<section class="section pview"><div class="section__inner">' + stepper() +
+          '<div class="order glass cart-empty"><h1 class="paycard__title" id="view-title" tabindex="-1">Your cart is empty</h1>' +
+          '<p class="detail__note">Add a watch to your cart and it will show up here.</p>' +
+          '<a class="btn-buy" href="#shop">Browse watches' + ICON.arrow + '</a></div></div></section>';
+      }
+      var t = cartTotals();
+      var rows = cart.map(function (c) {
+        var p = find(c.slug);
+        return '<li class="cart-item">' +
+          '<a class="cart-item__img" href="#product-' + p.slug + '" aria-hidden="true" tabindex="-1">' + (p.images && p.images[0] ? '<img src="' + esc(p.images[0]) + '" alt="">' : ICON.watch) + '</a>' +
+          '<div><p class="cart-item__name"><a href="#product-' + p.slug + '">' + esc(p.name) + '</a></p><p class="cart-item__each">' + priceHTML(p) + ' each</p></div>' +
+          '<p class="cart-item__line">' + naira(now(p) * c.qty) + '</p>' +
+          '<div class="cart-item__ctl"><div class="qty" role="group" aria-label="Quantity of ' + esc(p.name) + '">' +
+            '<button type="button" data-cart="dec" data-slug="' + p.slug + '" aria-label="Decrease quantity"' + (c.qty <= 1 ? " disabled" : "") + '>&minus;</button>' +
+            '<output aria-live="polite">' + c.qty + '</output>' +
+            '<button type="button" data-cart="inc" data-slug="' + p.slug + '" aria-label="Increase quantity"' + (c.qty >= MAX_QTY ? " disabled" : "") + '>+</button></div>' +
+            '<button class="cart-item__rm" type="button" data-cart="rm" data-slug="' + p.slug + '" aria-label="Remove ' + esc(p.name) + ' from cart">Remove</button></div>' +
+          '</li>';
+      }).join("");
+
+      var options = DELIVERY.map(function (o, i) {
+        return '<label class="ship-opt">' +
+          '<input type="radio" name="delivery" value="' + i + '"' + (i === cartDelivery ? " checked" : "") + '>' +
+          '<span class="ship-opt__name">' + esc(o.name) + '</span>' +
+          '<span class="ship-opt__fee">' + naira(o.fee) + '</span></label>';
+      }).join("");
+
+      return '<section class="section pview"><div class="section__inner"><div class="pay">' +
+        '<div class="pay__left">' +
+          '<a class="backlink" href="#shop">' + ICON.back + 'Continue shopping</a>' +
+          '<div class="order glass">' +
+            '<h1 class="paycard__title" id="view-title" tabindex="-1">Your cart (' + t.items + (t.items === 1 ? ' item' : ' items') + ')</h1>' +
+            '<ul class="cart-list">' + rows + '</ul>' +
+          '</div>' +
+          '<div class="ship glass"><h2 class="paycard__title">Delivery location</h2>' +
+            '<div class="ship__list" role="radiogroup" aria-label="Delivery location">' + options + '</div>' +
+            '<p class="paycard__note">Delivery is charged once for your whole order.</p></div>' +
+        '</div>' +
+        '<div class="paycard glass">' +
+          '<h2 class="paycard__title">Order total</h2>' +
+          '<dl class="totals">' +
+            '<div class="totals__row"><dt>Subtotal</dt><dd>' + naira(t.sub) + '</dd></div>' +
+            (saleOn ? '<div class="totals__row"><dt>Sale discount (' + SALE.percent + '%)</dt><dd>-' + naira(t.disc) + '</dd></div>' : '') +
+            '<div class="totals__row"><dt>Delivery (once)</dt><dd id="cs-ship">' + naira(t.fee) + '</dd></div>' +
+            '<div class="totals__row totals__row--total"><dt>Total</dt><dd id="cs-total">' + naira(t.total) + '</dd></div>' +
+          '</dl>' +
+          '<h2 class="paycard__sub">Bank transfer details</h2>' +
+          payRow("Amount to pay", "pv-amount", naira(t.total), String(t.total), " pay-row--amount", true) +
+          payRow("Bank", "pv-bank", CONFIG.bank.name, CONFIG.bank.name) +
+          payRow("Account number", "pv-number", CONFIG.bank.number, CONFIG.bank.number, "", true) +
+          payRow("Account name", "pv-account", CONFIG.bank.account, CONFIG.bank.account) +
+          '<a class="btn-whatsapp" id="pay-wa" href="' + waLink(cartMsg()) + '" target="_blank" rel="noopener">Send receipt </a>' +
+          '<p class="paycard__note">Only send the receipt after you have made the transfer.</p>' +
+        '</div>' +
+      '</div></div></section>';
+    }
+
+    function updateCartTotals() {
+      var t = cartTotals();
+      document.getElementById("cs-ship").textContent = naira(t.fee);
+      document.getElementById("cs-total").textContent = naira(t.total);
+      var amt = document.getElementById("pv-amount");
+      amt.textContent = naira(t.total);
+      amt.setAttribute("data-raw", String(t.total));
+      document.getElementById("pay-wa").href = waLink(cartMsg());
+    }
+    function renderCart(focusSel) {
+      view.innerHTML = cartHTML();
+      if (!focusSel) return;
+      var el = view.querySelector(focusSel);
+      if (!el || el.disabled) el = document.getElementById("view-title");
+      if (el) el.focus({ preventScroll: true });
+    }
+    window.addEventListener("storage", function (e) {
+      if (e.key !== CART_KEY) return;
+      loadCart(); updateBadge(false);
+      if (!view.hidden && location.hash === "#cart") renderCart();
+    });
+    loadCart();
+    updateBadge(false);
+
+    /* ----- Routing: #product-name, #pay-name and #cart show these pages, everything else shows the landing page ----- */
     function route() {
       var h = decodeURIComponent(location.hash.slice(1));
       var m = /^(product|pay)-([a-z0-9-]+)$/.exec(h);
       var p = m ? find(m[2]) : null;
+      var isCart = h === "cart";
 
-      if (p) {
-        view.innerHTML = m[1] === "pay" ? payHTML(p) : productHTML(p);
+      if (p || isCart) {
+        view.innerHTML = isCart ? cartHTML() : (m[1] === "pay" ? payHTML(p) : productHTML(p));
         homeView.hidden = true;
         view.hidden = false;
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -1402,9 +1674,10 @@
         return;
       }
       var s = Math.floor(left / 1000);
+      promo.classList.toggle("is-urgent", left < 86400000);
       var parts = { d: pad(Math.floor(s / 86400)), h: pad(Math.floor(s % 86400 / 3600)), m: pad(Math.floor(s % 3600 / 60)), s: pad(s % 60) };
       Object.keys(parts).forEach(function (k) {
-        ["cd-", "pcd-"].forEach(function (pre) { var el = document.getElementById(pre + k); if (el) el.textContent = parts[k]; });
+        ["cd-", "pcd-"].forEach(function (pre) { var el = document.getElementById(pre + k); if (!el) return; if (pre === "cd-" && el.textContent !== parts[k]) { el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); } el.textContent = parts[k]; });
       });
     }
     timer = setInterval(tick, 1000);
@@ -1413,6 +1686,7 @@
     /* ----- Delivery location picker ----- */
     view.addEventListener("change", function (e) {
       if (!e.target.matches('input[name="delivery"]')) return;
+      if (location.hash === "#cart") { cartDelivery = Number(e.target.value) || 0; updateCartTotals(); return; }
       var m = /^pay-(.+)$/.exec(location.hash.slice(1));
       var p = m ? find(m[1]) : null;
       if (p) updatePay(p, Number(e.target.value));
@@ -1420,6 +1694,26 @@
 
     /* ----- Gallery thumbnails and copy buttons ----- */
     view.addEventListener("click", function (e) {
+      var add = e.target.closest("[data-add]");
+      if (add) {
+        var ap = find(add.getAttribute("data-add"));
+        if (!ap) return;
+        var q = addToCart(ap.slug), msg = document.getElementById("added-msg");
+        if (msg) msg.innerHTML = esc(ap.name) + ' added to cart (' + q + '). <a href="#cart">View cart</a>';
+        return;
+      }
+      var ct = e.target.closest("[data-cart]");
+      if (ct) {
+        var slug = ct.getAttribute("data-slug"), act = ct.getAttribute("data-cart"), it = cartItem(slug);
+        if (!it) return;
+        var focusAct = act;
+        if (act === "inc") it.qty = Math.min(MAX_QTY, it.qty + 1);
+        else if (act === "dec") { it.qty = Math.max(1, it.qty - 1); if (it.qty <= 1) focusAct = "inc"; }
+        else cart = cart.filter(function (c) { return c.slug !== slug; });
+        saveCart(); updateBadge(false);
+        renderCart(act === "rm" ? "#view-title" : '[data-cart="' + focusAct + '"][data-slug="' + slug + '"]');
+        return;
+      }
       var th = e.target.closest(".thumb");
       if (th) {
         var m = /^product-(.+)$/.exec(location.hash.slice(1));

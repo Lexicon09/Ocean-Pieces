@@ -23,7 +23,7 @@
     --font-nav: "Gelasio", Georgia, "Times New Roman", serif;
     --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     /* >>> Paste your ORIGINAL --hero-photo line here if you used a base64 image, or keep this path. <<< */
-    --hero-photo: url("images/hero.jpg");
+    --hero-photo: url("images/hero2.png");
     color-scheme: dark;
   }
 
@@ -698,11 +698,11 @@
 
       <div class="browse" id="browse">
         <button class="browse__btn" id="browse-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="browse-menu">
-          <span id="browse-label">Browse Collections</span>
+          <span id="browse-label">A</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <ul class="browse__menu" id="browse-menu" hidden>
-          <li><button type="button" data-gender="all" data-label="Browse Collections" aria-pressed="true">All watches</button></li>
+          <li><button type="button" data-gender="all" data-label="All watches" aria-pressed="true">All watches</button></li>
           <li><button type="button" data-gender="men" data-label="Men's Watches" aria-pressed="false">Men's Watches</button></li>
           <li><button type="button" data-gender="women" data-label="Women's Watches" aria-pressed="false">Women's Watches</button></li>
         </ul>
@@ -809,7 +809,7 @@
       <div class="v-row"><b>To</b><span>You</span></div>
       <div class="v-row"><b>From</b><span>Ocean Pieces</span></div>
       <div class="v-row v-amount"><b>Amount</b><span>20% OFF</span></div>
-      <div class="v-row"><b>Type</b><span>Every watch, no minimum</span></div>
+      <div class="v-row"><b>Type</b><span>Every watch</span></div>
       <div class="v-row"><b>Expires in</b><span class="v-clock"><span id="pcd-d">00</span><i>:</i><span id="pcd-h">00</span><i>:</i><span id="pcd-m">00</span><i>:</i><span id="pcd-s">00</span></span></div>
       <p class="voucher__thanks">Applied automatically at checkout. Thank you for your support.</p>
     </div>
@@ -1003,7 +1003,20 @@
       { slug: "wnaidu", name: "Naidu", price: 25000, available: true, images: ["images/wnaidu-1.jpg", "images/wnaidu-2.jpg"],
         short: "",
         long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "cartiersq", name: "Cartier Square", price: 28000, available: true, images: ["images/Cartier sq-1.jpg", "images/Cartier sq-2.jpg", "images/Cartier sq-3.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "rick", name: "Rick", price: 27000, available: true, images: ["images/Rick-1.jpg", "images/Rick-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
+        specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] },
+      { slug: "wcalvin", name: "Calvin Klein", price: 25000, available: true, images: ["images/wcalvin-1.jpg", "images/wcalvin-2.jpg"],
+        short: "",
+        long: "A classic dress watch with a gold-toned case, a white dial with black Roman numerals, and a date window.",
         specs: [["Movement", "Quartz"], ["Strap", "Tan Leather"]] }
+  
 
       /* page 3 */
     ]);
